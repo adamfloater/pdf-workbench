@@ -1,0 +1,12 @@
+# Build output & bundled engines (downloaded by CI, never committed)
+dist/
+bin/
+*.exe
+*.zip
+
+# OS noise
+.DS_Store
+
+# Scratch / per-job temp dirs
+.scratch/
+tmp/

@@ -1,0 +1,132 @@
+# PDF Workbench — Product Specification v1.2
+
+**Status:** Initial development specification  
+**Platform:** Windows 64-bit  
+**Deployment:** Portable application — no installer or administrator permissions  
+**Intended users:** General office users. Initially developed for internal use.
+
+## 1. Purpose
+
+A simple Windows application for working with PDF files.
+
+The application should make three common tasks straightforward:
+
+1. Merge and organise PDF documents.
+2. Reduce PDF file sizes.
+3. Investigate and repair PDFs that are not working correctly.
+
+The priority is a practical, easy-to-use application rather than a comprehensive PDF editing package.
+
+## 2. Main functions
+
+### 2.1 Merge and organise PDFs
+
+Provide a simple interface where the user can select multiple PDF files and combine them into one document.
+
+The interface should allow the user to:
+
+- Add and remove PDFs from the selection.
+- Change the order of the selected documents before merging.
+- See the selected documents in their intended order.
+- Choose where to save the resulting PDF.
+
+The same interface should provide basic editing options, including:
+
+- Delete individual pages.
+- Insert pages from another PDF.
+- Reduce the size of an individual PDF or the assembled document.
+
+The aim is to let the user organise, edit and merge documents without having to open several different tools.
+
+### 2.2 Reduce PDF file size
+
+Allow the user to reduce the size of PDF files.
+
+Support:
+
+- Processing a single PDF.
+- Selecting multiple PDFs for batch processing.
+- Setting a target file size.
+- A default target of **25 MB**.
+
+The application should attempt to achieve the requested size while maintaining reasonable document quality.
+
+If the target cannot be achieved without significantly degrading quality, the application should explain this rather than silently producing an unreadable document.
+
+The original files must never be overwritten.
+
+### 2.3 Investigate and repair problematic PDFs
+
+Provide a basic facility for dealing with PDFs that do not display, print or otherwise behave correctly.
+
+The intended approach is:
+
+1. Allow the user to select a problematic PDF.
+2. Convert the original PDF to PostScript.
+3. Recreate a PDF from the PostScript file using standard PDF settings.
+4. Save the recreated PDF as a separate file.
+
+The purpose is to rebuild the PDF, potentially removing problems caused by its original internal structure or construction.
+
+Use sensible default settings initially.
+
+I can supply an existing Adobe Distiller configuration if particular settings are needed.
+
+The application should report whether conversion succeeded and make it easy to locate the recreated PDF.
+
+Keep the original PDF unchanged.
+
+## 3. General requirements
+
+- Simple, understandable interface.
+- Portable Windows 64-bit application.
+- No installer or administrator permissions required.
+- No separately installed runtime should be required by the end user.
+- Process files locally; no cloud services or external AI services.
+- Never overwrite or delete original documents.
+- Allow the user to choose where processed files are saved.
+- Provide clear success and failure messages.
+- Support processing more than one file where appropriate.
+- Avoid unnecessary technical terminology in the interface.
+
+## 4. Development approach
+
+Build the application incrementally.
+
+Start with a working version of the core PDF merge functionality, including document ordering and basic page management.
+
+Then add file-size reduction and PDF repair.
+
+Do not attempt to implement every feature before producing something usable.
+
+Prioritise a working application that can be tested on Windows. Improve the interface and functionality through practical use and feedback.
+
+## 5. Development and testing
+
+The development agent should:
+
+- Choose suitable libraries and tools for the required functionality.
+- Check that dependencies can be distributed with the portable application.
+- Build and test the application incrementally.
+- Identify anything that requires testing on a real Windows machine.
+- Explain limitations where a particular PDF cannot be processed successfully.
+
+The user will provide real-world feedback and test the application as it develops.
+
+## 6. Explicitly outside the initial scope
+
+Do not turn this into a full PDF editor or document-management system.
+
+The initial version does not need:
+
+- Electronic signatures.
+- Document collaboration.
+- Cloud storage or online processing.
+- AI document analysis.
+- Advanced legal-document validation.
+- Word conversion.
+- Complex PDF annotation tools.
+
+Additional functionality can be considered later if there is a genuine need.
+
+**Overall objective:** Build a small, reliable and convenient PDF utility that does the three jobs described above particularly well.
