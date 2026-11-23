@@ -47,7 +47,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
 
 ## Wave 1: Bootstrap (Sequential Prerequisite)
 
-- [ ] **T001** `[Tier: Cheap]` Initialise Git repo, AGPL-3.0 licence, and Go module skeleton
+- [x] **T001** `[Tier: Cheap]` Initialise Git repo, AGPL-3.0 licence, and Go module skeleton
   * **Depends on:** None
   * **Files to create:** `go.mod`, `.gitignore`, `LICENSE`, `cmd/pdfworkbench/main.go` (minimal stub printing version)
   * **Details:**
