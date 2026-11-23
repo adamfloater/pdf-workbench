@@ -73,6 +73,7 @@ func (r *Runner) runCmd(ctx context.Context, bin string, args ...string) (string
 	}
 
 	cmd := exec.CommandContext(ctx, bin, args...)
+	cmd.WaitDelay = 2 * time.Second // stop waiting on pipes held by an engine's grandchild
 	cmd.Stdin = nil
 	configureCmd(cmd)
 	var stdout, stderr boundedBuffer

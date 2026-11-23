@@ -56,3 +56,25 @@ func TestSelfCheckDefaultTimeout(t *testing.T) {
 		t.Errorf("SelfCheck took %s after a 100ms timeout; child process was not stopped", elapsed)
 	}
 }
+
+// TestSelfCheckWaitDelay proves a grandchild inheriting the output pipes
+// cannot keep SelfCheck blocked long after the engine itself has exited.
+func TestSelfCheckWaitDelay(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("fake engine uses /bin/sh; Windows uses bundled binaries in integration")
+	}
+	dir := t.TempDir()
+	fake := filepath.Join(dir, "qpdf")
+	if err := os.WriteFile(fake, []byte("#!/bin/sh\nsleep 5 &\nexit 0\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	r := &Runner{QpdfBin: fake, GsBin: "gs", DefaultTimeout: 10 * time.Second}
+	start := time.Now()
+	_, err := r.SelfCheck(context.Background())
+	if err == nil {
+		t.Fatal("SelfCheck ignored a grandchild still holding its output pipe")
+	}
+	if elapsed := time.Since(start); elapsed > 4*time.Second {
+		t.Errorf("SelfCheck took %s waiting on an exited engine's pipe", elapsed)
+	}
+}
