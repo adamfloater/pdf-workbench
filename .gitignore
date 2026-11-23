@@ -4,6 +4,9 @@ bin/
 *.exe
 *.zip
 
+# root binary from: go build ./cmd/pdfworkbench
+/pdfworkbench
+
 # OS noise
 .DS_Store
 
