@@ -77,7 +77,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
     * Write TDD tests first covering: identical path rejected, symlink-to-input rejected, case-variant path rejected when simulating Windows case-insensitivity, existing directory rejected, `NextAvailablePath` producing `report (1).pdf` / `report (2).pdf`, and `Publish` leaving existing destination untouched if scratch source is missing.
   * **Verify:** `go test ./internal/safefile -v` passes 100%.
 
-- [ ] **T004** `[P]` `[Tier: Cheap]` Implement subprocess runner, binary locator & Windows `HideWindow`
+- [x] **T004** `[P]` `[Tier: Cheap]` Implement subprocess runner, binary locator & Windows `HideWindow`
   * **Depends on:** `T001`
   * **Files to create:** `internal/engine/runner.go`, `internal/engine/exec_windows.go`, `internal/engine/exec_unix.go`, `internal/engine/runner_test.go`
   * **Details:**
