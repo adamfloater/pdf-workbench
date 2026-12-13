@@ -1,0 +1,60 @@
+name: build-and-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - windows-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install qpdf and Ghostscript (macOS)
+        if: runner.os == 'macOS'
+        run: brew install qpdf ghostscript
+
+      - name: Package the portable Windows build (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/package-windows.ps1
+
+      - name: Put bundled engines on PATH (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        # go test builds the test binary outside the package folder, so the
+        # contract's documented test-only PATH opt-in is needed for Locate().
+        run: |
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:GITHUB_WORKSPACE\PDFWorkbench\bin"
+          Add-Content -Path $env:GITHUB_ENV -Value "PDFWB_ALLOW_PATH_FALLBACK=1"
+
+      - name: Test
+        run: go test ./... -v
+
+      - name: Upload portable Windows build
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDFWorkbench-win64
+          path: dist/PDFWorkbench-win64.zip
+          if-no-files-found: error
