@@ -61,7 +61,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
 
 ## Wave 2: Foundational Leaf Packages (All 4 Parallel `[P]`)
 
-- [ ] **T002** `[P]` `[Tier: Cheap]` Build deterministic synthetic PDF fixture generator for tests
+- [x] **T002** `[P]` `[Tier: Cheap]` Build deterministic synthetic PDF fixture generator for tests
   * **Depends on:** `T001`
   * **Files to create:** `testdata/fixtures/generate.go`, `testdata/fixtures/generate_test.go`
   * **Details:**
