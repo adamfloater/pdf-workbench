@@ -99,7 +99,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
 
 ## Wave 3: Core Engine, Offline Assets & Portable Windows CI (All 3 Parallel `[P]`)
 
-- [ ] **T006** `[P]` `[US1]` `[Tier: Standard]` Wire `--self-check`, `package-windows.ps1` & GitHub Actions `windows-latest` CI
+- [x] **T006** `[P]` `[US1]` `[Tier: Standard]` Wire `--self-check`, `package-windows.ps1` & GitHub Actions `windows-latest` CI
   * **Depends on:** `T004`
   * **Files to create/modify:** `cmd/pdfworkbench/main.go`, `scripts/package-windows.ps1`, `.github/workflows/build-and-test.yml`
   * **Details:**
@@ -114,7 +114,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
     * `.github/workflows/build-and-test.yml`: Matrix running `go test ./... -v` on `macos-latest` (`brew install qpdf ghostscript`) AND `windows-latest` (running `scripts/package-windows.ps1`, setting `PATH` / test env to the extracted `PDFWorkbench/bin`, running `go test ./... -v`, and uploading `PDFWorkbench-win64.zip` via `actions/upload-artifact@v4`).
   * **Verify:** `go run ./cmd/pdfworkbench --self-check` exits `0` locally on macOS and prints both `qpdf` and `gs` versions.
 
-- [ ] **T007** `[P]` `[US2]` `[US4]` `[Tier: Cheap]` Implement `qpdf` inspect, password unlock, page-slice merge & `--check`
+- [x] **T007** `[P]` `[US2]` `[US4]` `[Tier: Cheap]` Implement `qpdf` inspect, password unlock, page-slice merge & `--check`
   * **Depends on:** `T002`, `T003`, `T004`
   * **Files to create:** `internal/engine/qpdf.go`, `internal/engine/qpdf_test.go`
   * **Details:**
@@ -124,7 +124,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
       * Multi-PDF merge, out-of-order page slicing (`[3, 1]`), inserting pages from doc B into the middle of doc A (`[{A,[1]}, {B,[1,2]}, {A,[2,3]}]`), merging an unlocked password-protected PDF with a normal PDF, rejecting `destPath == inputPath`, and verifying input `SHA-256` hashes remain untouched.
   * **Verify:** `go test ./internal/engine -v` passes 100%.
 
-- [ ] **T009** `[P]` `[US3]` `[Tier: Cheap]` Vendor offline `PDF.js` module & worker into `web/vendor/pdfjs/`
+- [x] **T009** `[P]` `[US3]` `[Tier: Cheap]` Vendor offline `PDF.js` module & worker into `web/vendor/pdfjs/`
   * **Depends on:** `T001`
   * **Files to create:** `internal/server/web/vendor/pdfjs/pdf.min.mjs`, `internal/server/web/vendor/pdfjs/pdf.worker.min.mjs`, `internal/server/web/vendor/pdfjs/LICENSE`
   * **Details:**
