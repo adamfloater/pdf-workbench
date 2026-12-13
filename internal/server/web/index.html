@@ -15,8 +15,14 @@
 
 <div class="toolbar" role="toolbar" aria-label="Document actions">
   <button id="addBtn" type="button" class="btn-primary">Add PDFs…</button>
-  <button id="insertBtn" type="button" class="btn" disabled title="Coming in the next step">Insert Pages from PDF…</button>
+  <button id="insertBtn" type="button" class="btn">Insert Pages from PDF…</button>
   <button id="clearBtn" type="button" class="btn">Clear List</button>
+</div>
+
+<div id="insertHint" class="alert alert-warning" role="status" hidden>
+  <span>Choose where the new pages go: select <strong>Insert here</strong> on a document, or insert at the end.</span>
+  <button id="insertAtEndBtn" type="button" class="btn-small">Insert at End</button>
+  <button id="insertCancelBtn" type="button" class="btn-quiet">Cancel</button>
 </div>
 
 <div id="rejectedAlert" class="alert alert-warning" role="alert" hidden>
@@ -44,6 +50,7 @@
 
 <footer class="actionbar">
   <span id="counter" aria-live="polite">0 documents · 0 pages</span>
+  <span id="mergeHint" class="merge-hint" hidden>Keep at least one page to save a PDF</span>
   <button id="mergeBtn" type="button" class="btn-primary btn-large" disabled>Merge &amp; Save PDF…</button>
 </footer>
 
