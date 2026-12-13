@@ -198,7 +198,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
       5. **Offline & `.mjs` MIME Check:** Assert `GET /vendor/pdfjs/pdf.min.mjs` returns `javascript` MIME type and `Content-Security-Policy` blocks external origins.
   * **Verify:** `go test ./... -v` passes 100% with zero skipped assertions.
 
-- [ ] **T014** `[Pleakley / Codey]` `[Tier: Standard]` Create public GitHub repo, push & verify green `windows-latest` portable `.zip`
+- [x] **T014** `[Pleakley / Codey]` `[Tier: Standard]` Create public GitHub repo, push & verify green `windows-latest` portable `.zip`
   * **Depends on:** `T006`, `T013`
   * **Files:** Repository & CI verification (no new code unless fixing a real `windows-latest` failure)
   * **Details:**
