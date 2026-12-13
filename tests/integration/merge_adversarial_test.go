@@ -84,9 +84,11 @@ func (e *testEnv) do(t *testing.T, method, path string, body any) (int, []byte) 
 }
 
 type regDoc struct {
-	ID        string `json:"id"`
-	Filename  string `json:"filename"`
-	PageCount int    `json:"pageCount"`
+	ID               string `json:"id"`
+	Filename         string `json:"filename"`
+	PageCount        int    `json:"pageCount"`
+	EncryptionState  string `json:"encryptionState"`
+	RequiresPassword bool   `json:"requiresPassword"`
 }
 
 // register uploads paths through the headless /api/documents hook.
@@ -393,19 +395,34 @@ func TestHostileFilenames(t *testing.T) {
 
 // 4) Password handling never hangs and never leaks scratch files.
 
-func passwordScratchDirs(t *testing.T) []string {
+func passwordScratchLeftovers(t *testing.T) []string {
 	t.Helper()
 	entries, err := os.ReadDir(os.TempDir())
 	if err != nil {
 		t.Fatalf("read temp dir: %v", err)
 	}
-	var dirs []string
+	var found []string
 	for _, e := range entries {
-		if strings.HasPrefix(e.Name(), "pdfwb-pw-") {
-			dirs = append(dirs, e.Name())
+		name := e.Name()
+		// Any password-carrying scratch artefact left by any code path.
+		if strings.HasPrefix(name, "pdfwb-pw-") || strings.HasPrefix(name, "password-") {
+			found = append(found, name)
 		}
 	}
-	return dirs
+	return found
+}
+
+func TestPasswordRegisteredFields(t *testing.T) {
+	env := newTestEnv(t)
+	dir := t.TempDir()
+	locked, err := fixtures.UserPasswordLocked(dir, "DOC_A", 3)
+	if err != nil {
+		t.Fatalf("fixture locked: %v", err)
+	}
+	docs := env.register(t, locked.Path)
+	if !docs[0].RequiresPassword || docs[0].EncryptionState != "user_password" || docs[0].PageCount != 0 {
+		t.Errorf("registered locked doc = %+v, want requiresPassword true, user_password, 0 pages", docs[0])
+	}
 }
 
 func TestPasswordInspectionUnderTwoSeconds(t *testing.T) {
@@ -475,7 +492,7 @@ func TestPasswordNoScratchDirsLeft(t *testing.T) {
 	if code, _ := env.do(t, "GET", "/api/pdf?docId="+id, nil); code != http.StatusOK {
 		t.Fatalf("streaming unlocked pdf failed")
 	}
-	if left := passwordScratchDirs(t); len(left) != 0 {
+	if left := passwordScratchLeftovers(t); len(left) != 0 {
 		t.Errorf("password scratch dirs left behind: %v", left)
 	}
 }

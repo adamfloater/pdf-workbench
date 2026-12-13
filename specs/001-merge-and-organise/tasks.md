@@ -186,7 +186,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
 
 ## Wave 6: Pleakley Independent QA & Windows CI Release Gate
 
-- [ ] **T013** `[Pleakley]` `[Tier: Standard]` Adversarial integration & UI verification suite
+- [x] **T013** `[Pleakley]` `[Tier: Standard]` Adversarial integration & UI verification suite
   * **Depends on:** `T011`, `T012`
   * **Files to create:** `tests/integration/merge_adversarial_test.go`
   * **Details:**
