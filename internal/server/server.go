@@ -47,6 +47,7 @@ type Server struct {
 	outputs  map[string]bool
 	listener net.Listener
 	httpSrv  *http.Server
+	done     chan struct{}
 }
 
 type document struct {
@@ -73,6 +74,7 @@ func New(runner *engine.Runner, picker dialog.Picker, version string) *Server {
 		token:   hex.EncodeToString(raw),
 		docs:    make(map[string]*document),
 		outputs: make(map[string]bool),
+		done:    make(chan struct{}),
 	}
 }
 
@@ -120,9 +122,15 @@ func (s *Server) Start(addr string) (string, error) {
 	}
 	srv := s.httpSrv
 	s.mu.Unlock()
-	go srv.Serve(ln)
+	go func() {
+		srv.Serve(ln)
+		close(s.done)
+	}()
 	return "http://" + ln.Addr().String(), nil
 }
+
+// Done is closed when the HTTP server stops (via Shutdown or /api/quit).
+func (s *Server) Done() <-chan struct{} { return s.done }
 
 // Shutdown gracefully stops the HTTP server.
 func (s *Server) Shutdown(ctx context.Context) error {
