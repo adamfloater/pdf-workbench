@@ -5,8 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="workbench-token" content="{{TOKEN}}">
 <title>PDF Workbench</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<p>PDF Workbench is starting its interface…</p>
+<header class="topbar">
+  <h1>PDF Workbench</h1>
+  <button id="quitBtn" type="button" class="btn-quiet">Quit</button>
+</header>
+
+<div class="toolbar" role="toolbar" aria-label="Document actions">
+  <button id="addBtn" type="button" class="btn-primary">Add PDFs…</button>
+  <button id="insertBtn" type="button" class="btn" disabled title="Coming in the next step">Insert Pages from PDF…</button>
+  <button id="clearBtn" type="button" class="btn">Clear List</button>
+</div>
+
+<div id="rejectedAlert" class="alert alert-warning" role="alert" hidden>
+  <strong>Some files could not be added:</strong>
+  <ul id="rejectedList"></ul>
+  <button id="rejectedDismiss" type="button" class="btn-quiet">Dismiss</button>
+</div>
+
+<div id="errorAlert" class="alert alert-error" role="alert" hidden>
+  <span id="errorText"></span>
+  <button id="errorDismiss" type="button" class="btn-quiet">Dismiss</button>
+</div>
+
+<main>
+  <p id="emptyState" class="empty-state">No PDFs added yet. Choose <strong>Add PDFs…</strong> to begin.</p>
+  <ol id="docList" class="doc-list" aria-label="Selected documents in order"></ol>
+</main>
+
+<div id="resultBanner" class="result-banner" hidden>
+  <p class="result-title">Saved ✓</p>
+  <p id="resultText"></p>
+  <ul id="resultWarnings"></ul>
+  <button id="revealBtn" type="button" class="btn-primary">Show in Folder</button>
+</div>
+
+<footer class="actionbar">
+  <span id="counter" aria-live="polite">0 documents · 0 pages</span>
+  <button id="mergeBtn" type="button" class="btn-primary btn-large" disabled>Merge &amp; Save PDF…</button>
+</footer>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Password needed</h2>
+    <p id="modalText">This PDF is protected by a password.</p>
+    <label for="passwordInput">Password</label>
+    <input id="passwordInput" type="password" autocomplete="off">
+    <p id="modalError" class="modal-error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button id="skipBtn" type="button" class="btn">Skip File</button>
+      <button id="unlockBtn" type="button" class="btn-primary">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/app.js"></script>
 </body>
 </html>
