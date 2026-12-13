@@ -69,7 +69,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
     * Add helpers using `qpdf` (`exec.LookPath("qpdf")`) in test temp dirs to generate: (a) an owner-restricted PDF with empty user password (`qpdf --encrypt "" "owner123" 256 --print=none --modify=none -- <in> <out>`), (b) a user-password-locked PDF (`qpdf --encrypt "secret42" "owner123" 256 -- <in> <out>`), and (c) a truncated/corrupt PDF and a non-PDF file with `.pdf` extension.
   * **Verify:** `go test ./testdata/fixtures -v` passes and asserts `qpdf --check` succeeds on generated valid multi-page PDFs.
 
-- [ ] **T003** `[P]` `[Tier: Cheap]` Implement safe path guards & scratch-to-destination publisher
+- [x] **T003** `[P]` `[Tier: Cheap]` Implement safe path guards & scratch-to-destination publisher
   * **Depends on:** `T001`
   * **Files to create:** `internal/safefile/publish.go`, `internal/safefile/publish_test.go`
   * **Details:**
