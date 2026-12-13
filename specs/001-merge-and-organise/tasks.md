@@ -135,7 +135,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
 
 ## Wave 4: Loopback HTTP Server (Sequential)
 
-- [ ] **T008** `[US2]` `[US3]` `[US4]` `[Tier: Cheap]` Implement loopback HTTP server, session token auth & JSON/PDF endpoints
+- [x] **T008** `[US2]` `[US3]` `[US4]` `[Tier: Cheap]` Implement loopback HTTP server, session token auth & JSON/PDF endpoints
   * **Depends on:** `T003`, `T005`, `T007`
   * **Files to create:** `internal/server/server.go`, `internal/server/server_test.go`, `internal/server/web/index.html` (minimal placeholder containing `<meta name="workbench-token" content="{{TOKEN}}">` until `T010` replaces it)
   * **Details:**
@@ -150,7 +150,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
 
 ## Wave 5: Frontend Slices & Desktop Launcher (Sequential on `web/` & `main.go`)
 
-- [ ] **T010** `[US2]` `[US4]` `[Tier: Cheap]` Build core Merge & Reorder UI, Password Modal & Save/Reveal flow
+- [x] **T010** `[US2]` `[US4]` `[Tier: Cheap]` Build core Merge & Reorder UI, Password Modal & Save/Reveal flow
   * **Depends on:** `T008`
   * **Files to modify/create:** `internal/server/web/index.html`, `internal/server/web/style.css`, `internal/server/web/app.js`
   * **Details:**
@@ -164,7 +164,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
       * Result banner: Displays output filename, page count, formatted MB/KB size, any warnings, and **Show in Folder** button (`POST /api/reveal`).
   * **Verify:** `go test ./...` passes and manual/automated fetch check confirms `<meta name="workbench-token">` and `.js`/`.css` assets serve with `200 OK`.
 
-- [ ] **T011** `[US3]` `[Tier: Cheap]` Add offline `PDF.js` page thumbnails, individual page deletion & "Insert Pages from PDF"
+- [x] **T011** `[US3]` `[Tier: Cheap]` Add offline `PDF.js` page thumbnails, individual page deletion & "Insert Pages from PDF"
   * **Depends on:** `T009`, `T010`
   * **Files to modify:** `internal/server/web/index.html`, `internal/server/web/style.css`, `internal/server/web/app.js`
   * **Details:**
@@ -173,7 +173,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
     * **Insert Pages from PDF…**: Lets user choose the insertion point (after item `k` or even split a document slice around a specific page!), opens native PDF picker (`POST /api/pick-files`), unlocks if password-protected, shows thumbnail picker + optional page-range input (e.g. `All pages` or `1-3, 5` validated against `1..pageCount`), and inserts the new slice at the exact chosen position in the plan.
   * **Verify:** `go test ./...` passes; verify zero `http://`/`https://` external URLs exist anywhere under `internal/server/web/`.
 
-- [ ] **T012** `[US1]` `[US2]` `[Tier: Cheap]` Complete `cmd/pdfworkbench/main.go` desktop lifecycle
+- [x] **T012** `[US1]` `[US2]` `[Tier: Cheap]` Complete `cmd/pdfworkbench/main.go` desktop lifecycle
   * **Depends on:** `T006`, `T008`, `T010`
   * **Files to modify:** `cmd/pdfworkbench/main.go`
   * **Details:**
