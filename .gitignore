@@ -4,6 +4,9 @@ bin/
 *.exe
 *.zip
 
+# Packager stage folder: scripts/package-windows.ps1 assembles this locally
+/PDFWorkbench/
+
 # root binary from: go build ./cmd/pdfworkbench
 /pdfworkbench
 
