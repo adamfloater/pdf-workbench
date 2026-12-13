@@ -75,7 +75,7 @@ try {
 
     # 1/6 - build the windowed launcher.
     Write-Step "1/6 Building PDFWorkbench/PDFWorkbench.exe"
-    New-Item -ItemType Directory -Force -Path $StageDir, $BinDir, $LicensesDir, $DistDir | Out-Null
+    New-Item -ItemType Directory -Force -Path $StageDir, $BinDir, $LicensesDir, $DistDir, $WorkDir | Out-Null
     Push-Location $Root
     try {
         $env:GOOS = "windows"

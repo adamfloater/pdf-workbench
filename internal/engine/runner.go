@@ -73,7 +73,7 @@ func (r *Runner) runCmd(ctx context.Context, bin string, args ...string) (string
 	}
 
 	cmd := exec.CommandContext(ctx, bin, args...)
-	cmd.WaitDelay = 2 * time.Second // stop waiting on pipes held by an engine's grandchild
+	cmd.WaitDelay = waitDelayFor(ctx) // stop waiting on pipes held by an engine's grandchild
 	cmd.Stdin = nil
 	configureCmd(cmd)
 	var stdout, stderr boundedBuffer
@@ -87,6 +87,26 @@ func (r *Runner) runCmd(ctx context.Context, bin string, args ...string) (string
 }
 
 var versionPattern = regexp.MustCompile(`\d+(?:\.\d+)+`)
+
+// waitDelayFor bounds how long Wait lingers for output pipes after the process
+// exits or the context ends. The cap must fit inside the caller's deadline:
+// a fixed 2s added to a 100ms timeout made SelfCheck return at 2.1s.
+func waitDelayFor(ctx context.Context) time.Duration {
+	const (
+		maxDelay = 2 * time.Second
+		minDelay = 100 * time.Millisecond
+	)
+	delay := maxDelay
+	if deadline, ok := ctx.Deadline(); ok {
+		if remaining := time.Until(deadline); remaining < delay {
+			delay = remaining
+		}
+	}
+	if delay < minDelay {
+		delay = minDelay // WaitDelay of zero means "wait forever"
+	}
+	return delay
+}
 
 func parseVersion(out string) string {
 	for _, line := range strings.Split(out, "\n") {
