@@ -86,7 +86,7 @@ Wave 6 (Pleakley Independent QA & Windows Artefact Gate)
     * Runner helper `runCmd(ctx, bin, args...)` MUST always set `cmd.Stdin = nil`, enforce `DefaultTimeout` (`120s`) if `ctx` has no deadline, and capture bounded `stdout`/`stderr`.
   * **Verify:** `go test ./internal/engine -run TestSelfCheck -v` passes against local `qpdf` & `gs`, AND `GOOS=windows GOARCH=amd64 go test -c ./internal/engine -o dist/engine_win.test.exe` compiles cleanly without errors.
 
-- [ ] **T005** `[P]` `[Tier: Standard]` Implement native OS file/save pickers & folder reveal
+- [x] **T005** `[P]` `[Tier: Standard]` Implement native OS file/save pickers & folder reveal
   * **Depends on:** `T001`
   * **Files to create:** `internal/dialog/dialog.go`, `internal/dialog/dialog_windows.go`, `internal/dialog/dialog_darwin.go`, `internal/dialog/dialog_other.go`, `internal/dialog/dialog_test.go`
   * **Details:**
